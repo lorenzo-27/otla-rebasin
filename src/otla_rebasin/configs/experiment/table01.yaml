@@ -1,0 +1,22 @@
+# @package _global_
+experiment:
+  name: table01
+  operation: transfer
+  directions:
+  - b_to_l
+  - l_to_b
+  - b_to_h
+  - h_to_b
+  methods:
+  - theseus
+  - bico
+  matching:
+  - otla
+  - nearest_depth
+  - random
+  - kernel
+  - block_extension
+protocol:
+  batch_size: ${table01_default:batch_size,${method.name},${direction.name},${matching.name}}
+  alpha_max: ${table01_default:alpha_max,${method.name},${direction.name},${matching.name}}
+  alpha_patience: ${table01_default:alpha_patience,${method.name},${direction.name},${matching.name}}

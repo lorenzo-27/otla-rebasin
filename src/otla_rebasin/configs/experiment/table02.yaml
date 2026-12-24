@@ -1,0 +1,22 @@
+# @package _global_
+experiment:
+  name: table02
+  operation: transfer
+  directions:
+  - b_to_l
+  - l_to_b
+  methods:
+  - theseus
+  - bico
+  matching:
+  - otla
+  - nearest_depth
+  - random
+  - kernel
+  - block_extension
+protocol:
+  alpha_selection: cifar100
+  # Search all 201 coefficients on CIFAR-100.
+  alpha_patience: 201
+  otla_max_rows: 16384
+  otla_cka_device: cuda

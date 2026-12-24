@@ -1,0 +1,35 @@
+# @package _global_
+defaults:
+- override /direction: qwen_expand
+experiment:
+  name: table03
+  operation: transfer
+  directions:
+  - qwen_expand
+  - qwen_compress
+  methods:
+  - theseus
+  - bico
+  matching:
+  - otla
+  - nearest_depth
+  - random
+  - kernel
+  - block_extension
+  otla_parameters:
+    theseus:
+      qwen_expand: {top_p: 0.95, reg: 0.01}
+      qwen_compress: {top_p: 0.95, reg: 0.005}
+    bico:
+      qwen_expand: {top_p: 0.99, reg: 0.01}
+      qwen_compress: {top_p: 0.90, reg: 0.005}
+protocol:
+  eval_baselines: true
+  num_batches: 100
+  batch_size: 4
+  alpha: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1, 1.5, 2]
+  otla_tokens_per_example: 16
+  otla_max_rows: 16384
+  otla_grouping: qkv
+  otla_top_p: ${experiment.otla_parameters.${method.name}.${direction.name}.top_p}
+  otla_reg: ${experiment.otla_parameters.${method.name}.${direction.name}.reg}

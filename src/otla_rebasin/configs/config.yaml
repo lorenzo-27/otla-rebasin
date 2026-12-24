@@ -1,0 +1,55 @@
+defaults:
+  - _self_
+  - direction: b_to_l
+  - method: theseus
+  - matching: otla
+  - experiment: table01
+
+runtime:
+  device: cuda
+  cpu_threads: 12
+  dtype: null
+  num_workers: 0
+  dry_run: false
+checkpoints:
+  root: ${oc.env:OTLA_REBASIN_CHECKPOINTS,checkpoints}
+datasets:
+  revisions: {}
+outputs:
+  root: outputs
+logging:
+  mode: disabled
+  project: otla-rebasin
+  entity: null
+  tags: []
+protocol:
+  tasks: all
+  seed: 89
+  num_batches: 10
+  batch_size: 32
+  val_fraction: 0.1
+  alpha: null
+  alpha_min: 0.0
+  alpha_max: 20.0
+  alpha_step: 0.1
+  alpha_patience: 10
+  alpha_selection: per_task
+  kernel_size: 6
+  otla_grouping: independent
+  otla_reg: 0.005
+  otla_top_p: 0.99
+  otla_max_rows: ${direction.cka_rows}
+  otla_cka_device: cpu
+  otla_tokens_per_example: null
+  calibration_max_length: 192
+  ifeval_validation_count: null
+  ifeval_test_samples: null
+  ifeval_batch_size: 4
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${outputs.root}/runs/${experiment.name}/${invocation_id:}
+  sweep:
+    dir: ${outputs.root}/sweeps/${invocation_id:}
+    subdir: ${hydra.job.num}

@@ -1,0 +1,7 @@
+name: qwen_compress
+modality: language
+expansion: false
+cka_rows: 16384
+source: Qwen/Qwen2.5-1.5B
+target: Qwen/Qwen2.5-0.5B
+tuned: Qwen/Qwen2.5-1.5B-Instruct

@@ -1,0 +1,10 @@
+name: l_to_b
+modality: vision
+expansion: false
+cka_rows: 40960
+source:
+- ViT-L-14
+- datacomp_xl_s13b_b90k
+target:
+- ViT-B-16
+- datacomp_xl_s13b_b90k

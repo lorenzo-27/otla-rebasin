@@ -1,0 +1,10 @@
+name: h_to_b
+modality: vision
+expansion: false
+cka_rows: 16384
+source:
+- ViT-H-14
+- laion2b_s32b_b79k
+target:
+- ViT-B-16
+- laion2b_s34b_b88k
