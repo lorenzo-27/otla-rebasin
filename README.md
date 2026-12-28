@@ -226,7 +226,7 @@ This repository builds upon and was inspired by [merge-and-rebase](https://githu
 
 ## Authors
 
-- [**Lorenzo Benedetti\***]()
+- [**Lorenzo Benedetti\***](https://scholar.google.com/citations?user=m62DXPkAAAAJ&hl=it&oi=sra)
 - [**Simone Magistri\***](https://scholar.google.com/citations?user=fAS993EAAAAJ&hl=it)
 - [**Aniello Panariello**](https://scholar.google.com/citations?user=YnVl5pQAAAAJ&hl=en)
 - [**Filippo Rinaldi**](https://scholar.google.com/citations?user=muSVBYMAAAAJ&hl=it)
